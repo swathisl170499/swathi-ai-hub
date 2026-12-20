@@ -293,6 +293,157 @@
     }
   };
 
+  const initGalaxy = () => {
+    const canvas = document.getElementById("starfield");
+    if (!canvas) return;
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stars = [];
+    const bursts = [];
+    let width = 0;
+    let height = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      stars.length = 0;
+      const count = Math.min(190, Math.floor((width * height) / 8500));
+      for (let index = 0; index < count; index += 1) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.25 + 0.2,
+          alpha: Math.random() * 0.7 + 0.25,
+          drift: Math.random() * 0.12 + 0.02,
+          color: Math.random() > 0.82 ? "103,232,249" : "255,255,255",
+        });
+      }
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+
+      stars.forEach((star) => {
+        const parallaxX = (pointerX - width / 2) * star.drift * 0.025;
+        const parallaxY = (pointerY - height / 2) * star.drift * 0.025;
+
+        context.beginPath();
+        context.arc(star.x + parallaxX, star.y + parallaxY, star.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(${star.color},${star.alpha})`;
+        context.fill();
+
+        if (star.radius > 1.1) {
+          context.shadowBlur = 8;
+          context.shadowColor = `rgba(${star.color},0.8)`;
+        } else {
+          context.shadowBlur = 0;
+        }
+      });
+
+      context.shadowBlur = 0;
+      bursts.forEach((burst, burstIndex) => {
+        burst.particles.forEach((particle) => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.life -= 0.018;
+          context.beginPath();
+          context.arc(particle.x, particle.y, 1.4, 0, Math.PI * 2);
+          context.fillStyle = `rgba(103,232,249,${Math.max(particle.life, 0)})`;
+          context.fill();
+        });
+
+        if (burst.particles.every((particle) => particle.life <= 0)) {
+          bursts.splice(burstIndex, 1);
+        }
+      });
+
+      if (!reducedMotion) {
+        window.requestAnimationFrame(draw);
+      }
+    };
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+    });
+
+    window.addEventListener("pointerdown", (event) => {
+      const particles = Array.from({ length: 14 }, (_, index) => {
+        const angle = (Math.PI * 2 * index) / 14;
+        const speed = 1.2 + Math.random() * 1.8;
+        return {
+          x: event.clientX,
+          y: event.clientY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+        };
+      });
+      bursts.push({ particles });
+    });
+
+    resize();
+    draw();
+
+    const progress = document.querySelector(".scroll-progress span");
+    const updateProgress = () => {
+      if (!progress) return;
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const percentage = distance > 0 ? (window.scrollY / distance) * 100 : 0;
+      progress.style.width = `${percentage}%`;
+    };
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    const revealTargets = document.querySelectorAll(".hero-text, .hero-card, .highlight-card, .card, .panel, .section-title");
+    revealTargets.forEach((element) => element.classList.add("reveal"));
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach((element) => observer.observe(element));
+    } else {
+      revealTargets.forEach((element) => element.classList.add("visible"));
+    }
+
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sections = Array.from(navLinks)
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        });
+      }, { rootMargin: "-35% 0px -55%" });
+      sections.forEach((section) => sectionObserver.observe(section));
+    }
+  };
+
   const handleMessage = (message) => {
     const lower = message.toLowerCase();
 
@@ -388,6 +539,7 @@
   }
 
   initVoice();
+  initGalaxy();
   sendEvent("page_view");
   trackClicks();
 })();

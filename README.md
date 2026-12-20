@@ -1,4 +1,4 @@
-# Swathi AI Hub — Portfolio Story
+# Swathi AI Hub | Portfolio Story
 
 Hi! I’m **Lakshmi Swathi Sreedhar**.
 This website is my AI engineering portfolio, but I designed it to feel more like an intelligent conversation than a static resume page.
@@ -14,15 +14,15 @@ Instead of just showing links, this site tells the story of:
 ## What this page does (from a visitor point of view)
 
 When someone lands on the homepage, they can:
-1. **Understand my profile quickly** — role focus, strengths, and experience highlights.
-2. **Open key links fast** — resume, GitHub, LinkedIn, and contact.
-3. **Use the AI Concierge (Beta)** — ask natural questions like:
+1. **Understand my profile quickly**: role focus, strengths, and experience highlights.
+2. **Open key links fast**: resume, GitHub, LinkedIn, and contact.
+3. **Use the AI Concierge (Beta)**: ask natural questions like:
    - “What healthcare project did you build?”
    - “Show me your SQL project impact.”
    - “Summarize your resume in voice.”
-4. **Hear a voice summary** — the page can narrate a concise resume summary using browser text-to-speech.
+4. **Hear a voice summary**: the page can narrate a concise resume summary using browser text-to-speech.
 
-So this is not only a portfolio — it is a small **agentic experience** for recruiters.
+So this is not only a portfolio. It is a small **agentic experience** for recruiters.
 
 ---
 
@@ -119,4 +119,4 @@ You cannot reliably know “exactly who” viewed resume content unless users se
 
 ## In one line
 
-This portfolio showcases my AI engineering work as a **human-friendly, conversational, and measurable experience** — not just a static resume page.
+This portfolio showcases my AI engineering work as a **human-friendly, conversational, and measurable experience**, not just a static resume page.
