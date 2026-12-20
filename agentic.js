@@ -3,6 +3,15 @@
 
   const projects = [
     {
+      id: "ontology_studio",
+      name: "Enterprise Ontology AI Studio",
+      whatBuilt:
+        "I built an ontology workspace for source field mapping, validation, relationship exploration, business rules and anomaly scoring.",
+      impact: "It makes data lineage and findings visible for human review, with model evaluation demonstrated on synthetic data.",
+      tags: ["ontology", "knowledge graph", "anomaly", "machine learning", "ml", "mapping", "lineage", "fastapi", "postgresql"],
+      href: "projects.html",
+    },
+    {
       id: "invoice_bridge",
       name: "Invoice Bridge",
       whatBuilt:
