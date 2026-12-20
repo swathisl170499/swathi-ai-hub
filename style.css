@@ -32,18 +32,136 @@ body {
   color: var(--text);
   line-height: 1.7;
   background:
-    radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.18), transparent 24rem),
-    radial-gradient(circle at 88% 28%, rgba(34, 211, 238, 0.12), transparent 28rem),
-    linear-gradient(180deg, #050816 0%, #071023 52%, #040713 100%);
+    radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.38), transparent 24rem),
+    radial-gradient(circle at 88% 28%, rgba(34, 211, 238, 0.26), transparent 28rem),
+    radial-gradient(circle at 65% 72%, rgba(244, 114, 182, 0.18), transparent 30rem),
+    linear-gradient(180deg, #080b27 0%, #071023 52%, #050713 100%);
 }
 
 #starfield {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -3;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.72;
+  mix-blend-mode: screen;
+  animation: nebulaFloat 18s ease-in-out infinite alternate;
+}
+
+.nebula-one {
+  width: 42vw;
+  height: 42vw;
+  left: -12vw;
+  top: 8vh;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.92), rgba(79, 70, 229, 0.32) 48%, transparent 72%);
+}
+
+.nebula-two {
+  width: 38vw;
+  height: 38vw;
+  right: -10vw;
+  top: 24vh;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.9), rgba(14, 165, 233, 0.28) 48%, transparent 72%);
+  animation-delay: -7s;
+}
+
+.nebula-three {
+  width: 34vw;
+  height: 34vw;
+  left: 48vw;
+  bottom: -16vw;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.72), rgba(236, 72, 153, 0.22) 48%, transparent 72%);
+  animation-delay: -12s;
+}
+
+@keyframes nebulaFloat {
+  0% { transform: translate3d(-2%, -1%, 0) scale(0.92) rotate(-4deg); }
+  100% { transform: translate3d(5%, 4%, 0) scale(1.12) rotate(8deg); }
+}
+
+.starfield-dust {
+  position: absolute;
+  inset: 0;
+}
+
+.cosmos-star {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: var(--star-color);
+  box-shadow: 0 0 calc(var(--star-size) * 5) var(--star-color);
+  opacity: var(--star-opacity);
+  animation: starTwinkle var(--star-speed) ease-in-out infinite alternate,
+             starFloat calc(var(--star-speed) * 3) ease-in-out infinite alternate;
+  animation-delay: var(--star-delay);
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.18; transform: scale(0.65); }
+  100% { opacity: 1; transform: scale(1.45); }
+}
+
+@keyframes starFloat {
+  0% { margin-top: -8px; margin-left: -4px; }
+  100% { margin-top: 14px; margin-left: 7px; }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 145px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.95), #fff);
+  box-shadow: 0 0 12px rgba(103, 232, 249, 0.95), 0 0 28px rgba(168, 85, 247, 0.75);
+  transform: rotate(-38deg);
+  opacity: 0;
+  animation: shoot 8s linear infinite;
+}
+
+.shooting-star-one {
+  left: 58%;
+  top: -20px;
+  animation-delay: 1s;
+}
+
+.shooting-star-two {
+  left: 18%;
+  top: 8%;
+  width: 190px;
+  animation-delay: 4.2s;
+  animation-duration: 11s;
+}
+
+.shooting-star-three {
+  left: 78%;
+  top: 18%;
+  width: 110px;
+  animation-delay: 7.5s;
+  animation-duration: 13s;
+}
+
+@keyframes shoot {
+  0%, 72% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-38deg); }
+  74% { opacity: 1; }
+  82% { opacity: 1; }
+  86%, 100% { opacity: 0; transform: translate3d(-520px, 410px, 0) rotate(-38deg); }
 }
 
 body > .navbar,
@@ -52,7 +170,7 @@ body > .section,
 body > .footer,
 body > .highlight-section {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 body::before {

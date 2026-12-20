@@ -294,6 +294,33 @@
   };
 
   const initGalaxy = () => {
+    const dust = document.getElementById("starfield-dust");
+    if (dust) {
+      dust.replaceChildren();
+      const starCount = window.innerWidth < 600 ? 110 : 260;
+      const palette = [
+        "#ffffff",
+        "#67e8f9",
+        "#a78bfa",
+        "#f472b6",
+        "#fde047",
+        "#818cf8",
+      ];
+
+      for (let index = 0; index < starCount; index += 1) {
+        const star = document.createElement("span");
+        star.className = "cosmos-star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty("--star-size", `${Math.random() * 3.2 + 1}px`);
+        star.style.setProperty("--star-opacity", `${Math.random() * 0.72 + 0.28}`);
+        star.style.setProperty("--star-speed", `${Math.random() * 2.8 + 1.8}s`);
+        star.style.setProperty("--star-delay", `${Math.random() * -6}s`);
+        star.style.setProperty("--star-color", palette[Math.floor(Math.random() * palette.length)]);
+        dust.appendChild(star);
+      }
+    }
+
     const canvas = document.getElementById("starfield");
     if (!canvas) return;
 
