@@ -68,7 +68,7 @@
   ];
 
   const resumeVoiceSummary =
-    "Hi, I am Lakshmi Swathi Sreedhar. I am an AI Engineer focused on Generative AI, RAG, and agentic systems. I build production AI platforms that combine reasoning, retrieval, and reliable backend orchestration. My work includes enterprise Text to SQL systems, clinical RAG copilots, and automation agents that reduce manual effort and improve decision speed.";
+    "Hi, I am Lakshmi Swathi Sreedhar. I am a Senior Principal Engineer in data science, AI, and GenAI. I build production-grade LLM, retrieval-augmented generation, multi-agent, and intelligent data platform solutions across financial services and insurance. I currently lead data science and AI initiatives at Marsh, and my experience includes enterprise Text-to-SQL, RAG platforms, document workflows, data quality, and scalable backend systems.";
 
   const FEMALE_VOICE_HINTS = [
     "female",
@@ -316,7 +316,7 @@
 
     if (/(contact|interview|email|reach|hire)/i.test(lower)) {
       return {
-        answer: "You can reach me at swathisl@umich.edu or on LinkedIn. I can also suggest projects by role if you tell me the role.",
+        answer: "You can reach me at swathi.sreedhar17@gmail.com or on LinkedIn. I can also suggest projects by role if you tell me the role.",
         intent: "contact_help",
       };
     }
