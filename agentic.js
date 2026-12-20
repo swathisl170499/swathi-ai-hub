@@ -3,6 +3,15 @@
 
   const projects = [
     {
+      id: "invoice_bridge",
+      name: "Invoice Bridge",
+      whatBuilt:
+        "I built a local-first e-invoicing workspace that maps source records into a canonical invoice model, validates batches, preserves invalid records for review, and exports JSON, PDF, and basic UBL XML.",
+      impact: "It provides a reusable and transparent workflow for financial document mapping, validation, and export while keeping invoice values local.",
+      tags: ["invoice", "e-invoicing", "fintech", "finance", "etl", "sqlite", "mapping", "pdf", "ubl", "xml", "python"],
+      href: "projects.html",
+    },
+    {
       id: "text2sql",
       name: "Text2SQL Intelligence System",
       whatBuilt:
